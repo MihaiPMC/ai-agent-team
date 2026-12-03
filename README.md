@@ -64,6 +64,20 @@ Replace `/path/to/project` with the project you want to configure. The project s
 - `./init-project.sh <path> [--roblox] [--dry-run]` never overwrites existing files. `--roblox` adds `vault/Workflow/Studio_Protocol.md` and `tools/check-luau.sh`.
 - Then fill `vault/00_StartHere.md` and the "Project rules" section of the project's `AGENTS.md`, and tell each agent: "Read AGENTS.md first."
 
+## What setup creates
+
+```text
+AGENTS.md, CLAUDE.md, GEMINI.md
+vault/
+├── 00_StartHere.md
+└── Agents/
+    ├── Board.md
+    ├── Messages.md
+    └── Specs/_TEMPLATE.md
+```
+
+This excerpt shows the files to open first. Start with [the project overview](template/vault/00_StartHere.md) and [the task board](template/vault/Agents/Board.md). See the [example spec](docs/example-spec.md) for a task with ownership, acceptance checks, and reviewer notes.
+
 ## Launching agents headless
 
 Run each in its own worktree, with output going to a logs dir so the usage guard can scan it. `<spec>` = path of the task spec.
