@@ -48,16 +48,35 @@ There are no fixed specialties. **Every agent can do every kind of work**: syste
 
 ## Quick start
 
+Clone the kit with Git. The scripts use Bash.
+
 ```sh
-git clone <this-repo-url> ai-agent-team && cd ai-agent-team
-./setup.sh                          # installs global rule snippets for Codex, Gemini/Antigravity, Grok
-./init-project.sh /path/to/project  # copies AGENTS.md, CLAUDE.md, GEMINI.md and vault/ into your project
+git clone https://github.com/MihaiPMC/ai-agent-team.git
+cd ai-agent-team
+./init-project.sh /path/to/project --dry-run
+./init-project.sh /path/to/project
 ```
+
+Replace `/path/to/project` with the project you want to configure. The project setup copies the agent instructions and shared vault. If you also want the global rules for Codex, Gemini/Antigravity or Grok, preview them with `./setup.sh --dry-run` and apply them with `./setup.sh`. You can run global setup independently of project setup.
 
 - `./setup.sh --dry-run` shows what it would do. It writes only between `<!-- ai-agent-team:start -->` and `<!-- ai-agent-team:end -->` markers, replaces that block on re-runs, never touches anything else, and skips agents whose home dir (`~/.codex`, `~/.gemini`, `~/.grok`) does not exist.
 - `./setup.sh --claude` also writes the Claude Code notes (`global/claude.md`) into `~/.claude/CLAUDE.md` inside the same markers. Without it the script just tells you how to add them.
 - `./init-project.sh <path> [--roblox] [--dry-run]` never overwrites existing files. `--roblox` adds `vault/Workflow/Studio_Protocol.md` and `tools/check-luau.sh`.
 - Then fill `vault/00_StartHere.md` and the "Project rules" section of the project's `AGENTS.md`, and tell each agent: "Read AGENTS.md first."
+
+## What setup creates
+
+```text
+AGENTS.md, CLAUDE.md, GEMINI.md
+vault/
+├── 00_StartHere.md
+└── Agents/
+    ├── Board.md
+    ├── Messages.md
+    └── Specs/_TEMPLATE.md
+```
+
+This excerpt shows the files to open first. Start with [the project overview](template/vault/00_StartHere.md) and [the task board](template/vault/Agents/Board.md). See the [example spec](docs/example-spec.md) for a task with ownership, acceptance checks, and reviewer notes.
 
 ## Launching agents headless
 
